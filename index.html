@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Vending Machine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<section id="loginPage" class="login-page">
+    <div class="login-box">
+        <div class="logo">🎓</div>
+        <h1>School Vending Machine</h1>
+        <p>Your School Needs, One Click Away!</p>
+
+        <div id="loginForm">
+            <h2>Login</h2>
+            <input id="loginUser" placeholder="Username">
+            <input id="loginPass" type="password" placeholder="Password">
+            <button onclick="login()">Login</button>
+            <p>Don't have an account?
+                <a onclick="showRegister()">Register</a>
+            </p>
+        </div>
+
+        <div id="registerForm" style="display:none">
+            <h2>Create Account</h2>
+            <input id="regUser" placeholder="Create Username">
+            <input id="regPass" type="password" placeholder="Create Password">
+            <button onclick="register()">Register</button>
+            <p>Already registered?
+                <a onclick="showLogin()">Login</a>
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- MAIN WEBSITE -->
+<div id="mainPage" style="display:none">
+
+<header>
+    <div class="brand">
+        <div class="logo-small">🎓</div>
+        <h2>School Vending Machine</h2>
+    </div>
+
+    <button class="logout" onclick="logout()">Logout</button>
+</header>
+
+<nav>
+    <button onclick="showSection('dashboard')">🏠 Dashboard</button>
+    <button onclick="showSection('supplies')">✏️ School Supplies</button>
+    <button onclick="showSection('snacks')">🍪 Snacks</button>
+    <button onclick="showSection('drinks')">🥤 Drinks</button>
+    <button onclick="showSection('cart')">🛒 Cart (<span id="cartCount">0</span>)</button>
+</nav>
+
+<main>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="section">
+    <div class="welcome">
+        <h1>Welcome to School Vending Machine!</h1>
+        <p>Everything you need for school in one place.</p>
+        <button onclick="showSection('supplies')">Shop Now</button>
+    </div>
+
+    <h2>Dashboard Overview</h2>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h3 id="totalProducts">0</h3>
+            <p>Available Products</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="totalCart">0</h3>
+            <p>Cart Items</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="totalOrders">0</h3>
+            <p>Orders Made</p>
+        </div>
+    </div>
+
+    <h2>Shop by Category</h2>
+
+    <div class="categories">
+        <div onclick="showSection('supplies')">✏️<p>School Supplies</p></div>
+        <div onclick="showSection('snacks')">🍪<p>Snacks</p></div>
+        <div onclick="showSection('drinks')">🥤<p>Drinks</p></div>
+    </div>
+</section>
+
+<!-- SCHOOL SUPPLIES -->
+<section id="supplies" class="section" style="display:none">
+    <h1>✏️ School Supplies</h1>
+    <div id="suppliesList" class="products"></div>
+</section>
+
+<!-- SNACKS -->
+<section id="snacks" class="section" style="display:none">
+    <h1>🍪 Snacks</h1>
+    <div id="snacksList" class="products"></div>
+</section>
+
+<!-- DRINKS -->
+<section id="drinks" class="section" style="display:none">
+    <h1>🥤 Drinks</h1>
+    <div id="drinksList" class="products"></div>
+</section>
+
+<!-- CART -->
+<section id="cart" class="section" style="display:none">
+    <h1>🛒 Shopping Cart</h1>
+    <div id="cartItems"></div>
+    <h2 id="cartTotal">Total: ₱0</h2>
+    <button onclick="checkout()" class="checkout">
+        Place Order
+    </button>
+    <button onclick="clearCart()" class="clear">
+        Clear Cart
+    </button>
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 School Vending Machine</p>
+    <p>Made for Students ❤️</p>
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
